@@ -1,0 +1,121 @@
+html,body{
+    padding: 0;
+    margin: 0;
+}
+
+.cerrar-formulario {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #000;
+  }
+  .formulario{
+  position: relative;
+  padding-top: 2px;
+  margin-right: 42%;
+
+  }
+.main{
+    display: flex;
+    flex-direction: column;
+    background-color: #FF5722;
+    min-height: 100vh;
+    padding: 20px;
+}
+.subtitulo{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+
+}
+
+
+.input{
+    display: flex;
+    justify-content: center;
+    margin-left: 40%;
+    padding: 10px;
+    background-color: #fff;
+    width: 20%;
+   
+}
+.boton{
+    display: flex;
+    justify-content: center;
+    margin-left: 47%;
+    padding: 10px;
+    background-color: #fff;
+    width: 8%;
+    border-radius: 10%;
+    background-color: #fff;
+
+}
+.entrada{
+    margin-left: 40%;
+    
+    
+}
+
+/* Estilo para el contenedor de los videos */
+#videos {
+    display: flex;
+    flex-direction: column; /* Una columna */
+    gap: 20px; /* Espacio entre los videos */
+    align-items: center; /* Centrar horizontalmente */
+    padding: 20px;
+
+  }
+  
+  /* Estilo para los iframes (videos) */
+  #videos iframe {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-left: -50%;
+  }
+
+  @media (max-width: 768px) {
+    /* 1. Limpiamos el contenedor principal */
+    .main {
+        padding: 0 !important;
+        overflow-x: hidden; /* Evita que la franja naranja desplace el contenido */
+    }
+
+    /* 2. El formulario y otros elementos ya no deben tener márgenes laterales */
+    .formulario, .input, .entrada, .boton {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        width: 90% !important; /* Ajustamos el ancho para que no floten */
+        left: 0 !important;
+        right: 0 !important;
+    }
+
+    /* 3. ELIMINAR LA FRANJA IZQUIERDA EN LOS VIDEOS */
+    #videos {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #videos iframe {
+        /* IMPORTANTE: Reseteamos el margin-left que causaba la franja */
+        margin-left: 0 !important; 
+        margin-right: 0 !important;
+        
+        /* Forzamos el ancho completo */
+        width: 100vw !important; 
+        height: 100vh !important; /* Si quieres efecto TikTok */
+        
+        /* Eliminamos cualquier posición absoluta que pueda moverlo */
+        position: relative !important;
+        left: 0 !important;
+        
+        border: none;
+        border-radius: 0;
+    }
+}
